@@ -3,7 +3,7 @@
 Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提供两套同内核成品：
 
 1. **`craft-planner`（Windows Standalone 桌面版）**：单文件独立 `.exe`，纯原生 Direct3D 11 渲染、零外部依赖，双击即用。
-2. **`craft-planner-agent`（跨平台 AI MCP + 本地 Web/HTML 状态舱）**：纯静态单二进制（Windows / macOS / Linux），一键接入 Claude Desktop / Claude Code / Cursor / Antigravity / Codex / Windsurf，支持发装备截图或 `Ctrl+C` 文本精确建档、实时 `poe.ninja` 拉价、MDP 期望成本求解与可点击「装备状态舱」分支跳转。
+2. **`craft-planner-agent`（跨平台 AI MCP + 本地 Web/HTML 状态舱）**：纯静态单二进制（Windows / macOS / Linux），一键接入 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf / Codex，支持发装备截图或 `Ctrl+C` 文本精确建档、实时 `poe.ninja` 拉价（含 Verisium 合金精华实价同步）、MDP 期望成本求解与可点击「装备状态舱」分支跳转。
 
 > 本工具仅做离线/本地概率与期望成本规划，不执行任何游戏内自动操作、内存读取或自动交易。
 
@@ -11,15 +11,15 @@ Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提�
 
 ## 一、`craft-planner`（Windows Standalone 桌面版）
 
-1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v37-windows-amd64.exe`。
+1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v38-windows-amd64.exe`。
 2. （可选）对照同版本的 `SHA256SUMS.txt` 校验文件完整性。
 3. 复制到任意目录直接双击运行即可（内置全部 55 类底材、3,005 条词缀档案与价格快照，配置文件自动保存于 `%APPDATA%\poe2-craft-planner\`）。
 
 ---
 
-## 二、`craft-planner-agent`（AI MCP 一键部署）
+## 二、`craft-planner-agent`（AI MCP 一键自动部署）
 
-无需安装 Go 环境，一键下载预编译单二进制并完成 SHA-256 校验与 `--self-check`：
+无需安装 Go 环境，一键完成：**下载预编译单二进制 → SHA-256 校验 → `--self-check` 自检 → 自动检测并写入已安装的 AI 客户端 MCP 配置与 `SKILL.md`**（支持 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf；改写前自动生成 `.bak` 备份，保留已有配置）：
 
 ### Windows (PowerShell)
 ```powershell
@@ -35,7 +35,14 @@ cd craft-planner
 bash ./scripts/install-agent.sh
 ```
 
-安装完成后，将脚本输出的 MCP 配置粘贴到你的 AI 客户端，并将 [skills/craft-planner-agent/SKILL.md](skills/craft-planner-agent/SKILL.md) 放入客户端的 Skills 目录：
+执行完成后，**重启/重载你的 AI 客户端（或新开对话）**即可在发装备截图或提问做装流程时默认自动调用 `craft-planner-agent`。
+
+> 如需跳过自动写入、仅下载并打印手动配置，可附带 `-NoAutoConfig`（PowerShell）或 `--no-auto-config`（macOS/Linux）。
+
+<details>
+<summary>手动配置参考（仅在未自动检测到客户端时使用）</summary>
+
+将以下片段合并到客户端的 MCP 配置文件，并将 [skills/craft-planner-agent/SKILL.md](skills/craft-planner-agent/SKILL.md) 放入客户端的 Skills 目录：
 
 ```json
 {
@@ -48,6 +55,8 @@ bash ./scripts/install-agent.sh
 }
 ```
 
+</details>
+
 ### MCP 工具一览
 
 | 工具名 | 作用 |
@@ -56,7 +65,7 @@ bash ./scripts/install-agent.sh
 | `search_mods` | 按底材与中英文关键词检索真实 `mod_id` 与 T 级区间 |
 | `parse_item_text` | 确定性解析游戏内 `Ctrl+C` / `Ctrl+Alt+C` 装备文本 |
 | `resolve_visual_item` | 将 AI 看图草稿对齐本地数据库并输出歧义确认清单 |
-| `refresh_prices` | 按赛季从 `poe.ninja` 拉取带 TTL 缓存的最新汇率 |
+| `refresh_prices` | 按赛季从 `poe.ninja` 拉取带 TTL 缓存的最新汇率（含合金精髓与预兆） |
 | `override_price` | 覆盖单品材料价格（或恢复在线价） |
 | `validate_plan` | 校验起始锁词同步占位、前后缀上限与同族互斥 |
 | `solve_plan` | 精确 MDP 求解（默认 48,000 态，支持 `-1` 无上限），输出精简摘要 + 本地 Web 状态舱 URL + 离线 HTML |
