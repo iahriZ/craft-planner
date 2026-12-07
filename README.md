@@ -1,25 +1,75 @@
-﻿# PoE2 Craft Planner · 官方发布仓库（Releases）
+﻿# PoE2 Craft Planner (`craft-planner` & `craft-planner-agent`)
 
-> 本仓库仅用于公开发布 **PoE2 装备制作方案规划器（PoE2 Craft Planner）** 的独立可执行程序，不包含源码。
+Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提供两套同内核成品：
 
-## 最新版本下载
+1. **`craft-planner`（Windows Standalone 桌面版）**：单文件独立 `.exe`，纯原生 Direct3D 11 渲染、零外部依赖，双击即用。
+2. **`craft-planner-agent`（跨平台 AI MCP + 本地 Web/HTML 状态舱）**：纯静态单二进制（Windows / macOS / Linux），一键接入 Claude Desktop / Claude Code / Cursor / Antigravity / Codex / Windsurf，支持发装备截图或 `Ctrl+C` 文本精确建档、实时 `poe.ninja` 拉价、MDP 期望成本求解与可点击「装备状态舱」分支跳转。
 
-- **最新版本**：[**v36（Windows x64 独立单文件版）**](https://github.com/iahriZ/poe2-craft-planner-releases/releases/latest)
-- **文件大小**：`24.6 MB`（单文件免安装，内置 PoE2 `0.5.5h` 全量 55 类底材 / 2,965 条词缀档案与本地价格快照，双击即可运行）
-- **SHA256**：`1956ffa5ac86adaa7e9fc948b8e260b5fc796faebb10d6f205141b129dc86ae6`
+> 本工具仅做离线/本地概率与期望成本规划，不执行任何游戏内自动操作、内存读取或自动交易。
 
-## 核心功能亮点
+---
 
-- **精确 MDP 期望成本求解**：支持 `12000` / `24000` / `48000` / `无上限` 四档状态预算（默认 `48000`），严格区分「策略已闭合可信」与「全局最优已证明」。
-- **装备状态舱置顶 + 快捷跳转**：点击任意推进/特殊分支直接查看词缀变动（`- 删：` / `+ 写：`），同策略洗词环自动折叠为循环卡，并支持一键「以此结果设为新起点重算」。
-- **实时多源 `poe.ninja` 汇率**：一键同步当前赛季 `Currency`、`Ritual`（预兆）、`Abyss`（亵渎骸骨）、`Runes`（符文）与 `Essences` 实时价格，支持手动覆盖单价。
-- **起始锁词实时联动**：支持导入游戏内 `Ctrl+C` 装备文本，锁词自动同步占位与终态核对。
+## 一、`craft-planner`（Windows Standalone 桌面版）
 
-## 使用说明
+1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v37-windows-amd64.exe`。
+2. （可选）对照同版本的 `SHA256SUMS.txt` 校验文件完整性。
+3. 复制到任意目录直接双击运行即可（内置全部 55 类底材、3,005 条词缀档案与价格快照，配置文件自动保存于 `%APPDATA%\poe2-craft-planner\`）。
 
-1. 前往 [Releases 页面](https://github.com/iahriZ/poe2-craft-planner-releases/releases) 下载最新 `PoE2-Craft-Planner-v*-win64.exe`。
-2. 直接双击运行，无需安装任何运行环境（Windows SmartScreen 首次提示时点击「更多信息 → 仍要运行」即可）。
-3. 命令行自检（可选）：`PoE2-Craft-Planner-v36-win64.exe --self-check`。
+---
+
+## 二、`craft-planner-agent`（AI MCP 一键部署）
+
+无需安装 Go 环境，一键下载预编译单二进制并完成 SHA-256 校验与 `--self-check`：
+
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/iahriZ/craft-planner.git
+cd craft-planner
+powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
+```
+
+### macOS / Linux
+```bash
+git clone https://github.com/iahriZ/craft-planner.git
+cd craft-planner
+bash ./scripts/install-agent.sh
+```
+
+安装完成后，将脚本输出的 MCP 配置粘贴到你的 AI 客户端，并将 [skills/craft-planner-agent/SKILL.md](skills/craft-planner-agent/SKILL.md) 放入客户端的 Skills 目录：
+
+```json
+{
+  "mcpServers": {
+    "craft-planner-agent": {
+      "command": "/path/to/craft-planner/bin/craft-planner-agent",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+### MCP 工具一览
+
+| 工具名 | 作用 |
+| --- | --- |
+| `get_database_info` | 查看内置 PoE2 数据库版本、55 类底材与当前价格状态 |
+| `search_mods` | 按底材与中英文关键词检索真实 `mod_id` 与 T 级区间 |
+| `parse_item_text` | 确定性解析游戏内 `Ctrl+C` / `Ctrl+Alt+C` 装备文本 |
+| `resolve_visual_item` | 将 AI 看图草稿对齐本地数据库并输出歧义确认清单 |
+| `refresh_prices` | 按赛季从 `poe.ninja` 拉取带 TTL 缓存的最新汇率 |
+| `override_price` | 覆盖单品材料价格（或恢复在线价） |
+| `validate_plan` | 校验起始锁词同步占位、前后缀上限与同族互斥 |
+| `solve_plan` | 精确 MDP 求解（默认 48,000 态，支持 `-1` 无上限），输出精简摘要 + 本地 Web 状态舱 URL + 离线 HTML |
+| `get_step` | 按需展开任意 `step_key`（`step-1` / `loop-1` / `branch-N`） |
+| `re_solve_from_branch` | 以指定分支的实际掉落结果设为新起点滚动重算 |
+
+---
+
+## 三、数据来源与致谢
+
+- 游戏词缀、底材与多语译名数据：整理自 [PoE2DB（流亡編年史）](https://poe2db.tw/)。
+- 赛季实时通货/精髓/预兆/符文汇率：获取自 [poe.ninja (PoE2 Economy)](https://poe.ninja/poe2/economy)。
+- 桌面端原生图形界面框架：[egoist/mygo](https://github.com/egoist/mygo)（MIT License）。
 
 ---
 
