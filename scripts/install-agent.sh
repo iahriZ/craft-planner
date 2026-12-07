@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="v38"
+VERSION="v39"
 REPO="${CRAFT_PLANNER_REPO:-iahriZ/craft-planner}"
 OUT_BIN="./bin/craft-planner-agent"
 NO_AUTO_CONFIG="${CRAFT_PLANNER_NO_AUTO_CONFIG:-0}"

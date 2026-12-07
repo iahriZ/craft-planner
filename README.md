@@ -1,4 +1,4 @@
-﻿# PoE2 Craft Planner (`craft-planner` & `craft-planner-agent`)
+# PoE2 Craft Planner (`craft-planner` & `craft-planner-agent`)
 
 Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提供两套同内核成品：
 
@@ -11,7 +11,7 @@ Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提�
 
 ## 一、`craft-planner`（Windows Standalone 桌面版）
 
-1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v38-windows-amd64.exe`。
+1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v39-windows-amd64.exe`。
 2. （可选）对照同版本的 `SHA256SUMS.txt` 校验文件完整性。
 3. 复制到任意目录直接双击运行即可（内置全部 55 类底材、3,005 条词缀档案与价格快照，配置文件自动保存于 `%APPDATA%\poe2-craft-planner\`）。
 

@@ -1,5 +1,5 @@
 param(
-    [string]$Version = "v38",
+    [string]$Version = "v39",
     [string]$Repo = "iahriZ/craft-planner",
     [string]$OutBin = ".\bin\craft-planner-agent.exe",
     [switch]$NoAutoConfig
