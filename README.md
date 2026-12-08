@@ -2,6 +2,7 @@
 
 [![iAhri制作 · B站](https://img.shields.io/static/v1?label=iAhri%E5%88%B6%E4%BD%9C%20%C2%B7%20B%E7%AB%99&message=iAhri%E9%80%B2%E8%BB%8D&color=00AEEC&logo=bilibili&logoColor=white)](https://space.bilibili.com/777537)
 [![Releases](https://img.shields.io/github/v/release/iahriZ/craft-planner?label=%E5%8F%91%E5%B8%83%E9%A1%B5&color=24292F&logo=github)](https://github.com/iahriZ/craft-planner/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
 **简体中文** | [English](README.en.md)
 
@@ -31,16 +32,33 @@ Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提�
 
 ## 二、`craft-planner-agent`（AI MCP 一键自动部署）
 
-无需安装 Go 环境，一键完成：**自动获取最新正式版压缩包（Windows `.zip` / macOS & Linux `.tar.gz`）→ SHA-256 校验 → 解压单二进制与 `SKILL.md` → `--version` / `--self-check` 自检 → 自动检测并写入已安装的 AI 客户端 MCP 配置与 `SKILL.md`**（支持 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf；改写前自动生成 `.bak` 备份，保留已有配置）：
+无需安装 Go 环境，一键完成：**自动获取最新正式版压缩包（Windows `.zip` / macOS & Linux `.tar.gz`）→ SHA-256 校验 → 解压单二进制与 `SKILL.md` → `--version` / `--self-check` 自检 → 自动检测并写入已安装的 AI 客户端 MCP 配置与 `SKILL.md`**（支持 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf；改写前自动生成 `.bak` 备份，保留已有配置）。
 
-### Windows (PowerShell)
+### 方式一：直接复制下面这段话发给你的 AI Agent（推荐）
+
+如果你正在使用 Antigravity、Claude Code、Cursor、Windsurf 或 Codex，不需要自己敲命令，直接把下面整段话复制发给它即可自动装好：
+
+```text
+请帮我安装并配置 PoE2 Craft Planner 的本地 MCP 工具 `craft-planner-agent`：
+1. 根据当前操作系统，把仓库 https://github.com/iahriZ/craft-planner.git 克隆到合适的本地目录（如 ~/craft-planner；若已存在则先拉取最新代码）。
+2. 进入仓库目录并运行对应的一键安装脚本：
+   - Windows (PowerShell): powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
+   - macOS / Linux: bash ./scripts/install-agent.sh
+3. 确认脚本下载最新正式版压缩包、通过 SHA-256 校验并成功跑通 `--version` 与 `--self-check`。
+4. 如果当前正在使用的 AI 客户端（如 Antigravity / Claude Code / Cursor / Windsurf / Codex）未被脚本自动识别，请帮我把 `craft-planner-agent`（args: ["--mcp"]）合并写入其 MCP 配置，并把解压出的 `SKILL.md` 复制到对应 Skills 目录（改写配置前先保留备份）。
+5. 完成后告诉我安装路径、版本号、已配置的客户端列表，以及是否需要重启/重载客户端使其生效。
+```
+
+### 方式二：手动在终端执行安装脚本
+
+#### Windows (PowerShell)
 ```powershell
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
 powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
 ```
 
-### macOS / Linux
+#### macOS / Linux
 ```bash
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
@@ -102,4 +120,6 @@ bash ./scripts/install-agent.sh
 
 ---
 
-<div align="right">iAhri制作,b站:iAhri進軍</div>
+## 四、开源协议
+
+本项目采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。

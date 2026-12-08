@@ -2,6 +2,7 @@
 
 [![By iAhri · Bilibili](https://img.shields.io/static/v1?label=By%20iAhri%20%C2%B7%20Bilibili&message=iAhri%E9%80%B2%E8%BB%8D&color=00AEEC&logo=bilibili&logoColor=white)](https://space.bilibili.com/777537)
 [![Releases](https://img.shields.io/github/v/release/iahriZ/craft-planner?label=Releases&color=24292F&logo=github)](https://github.com/iahriZ/craft-planner/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 
 [简体中文](README.md) | **English**
 
@@ -31,16 +32,33 @@ An offline expected-cost crafting planner suite for **Path of Exile 2 (PoE2 `0.5
 
 ## 2. `craft-planner-agent` (One-Command AI MCP Setup)
 
-No Go toolchain required. The installer automatically **fetches the latest stable release archive (`.zip` on Windows, `.tar.gz` on macOS/Linux) -> verifies SHA-256 -> extracts the binary and `SKILL.md` -> runs `--version` and `--self-check` -> detects installed AI clients and updates their MCP configs and `SKILL.md`** (supports Antigravity, Claude Desktop, Claude Code, Cursor, and Windsurf; creates a `.bak` backup before editing and preserves existing entries):
+No Go toolchain required. The installer automatically **fetches the latest stable release archive (`.zip` on Windows, `.tar.gz` on macOS/Linux) -> verifies SHA-256 -> extracts the binary and `SKILL.md` -> runs `--version` and `--self-check` -> detects installed AI clients and updates their MCP configs and `SKILL.md`** (supports Antigravity, Claude Desktop, Claude Code, Cursor, and Windsurf; creates a `.bak` backup before editing and preserves existing entries).
 
-### Windows (PowerShell)
+### Option 1: Copy and Paste This Prompt to Your AI Agent (Recommended)
+
+If you use Antigravity, Claude Code, Cursor, Windsurf, or Codex, copy the entire block below and paste it directly into a chat to let your agent install and configure everything for you:
+
+```text
+Please install and configure the local PoE2 Craft Planner MCP server (`craft-planner-agent`) for me:
+1. Clone https://github.com/iahriZ/craft-planner.git into a sensible local directory (for example, ~/craft-planner; if it already exists, pull the latest changes first).
+2. Run the matching one-command installer inside that repository for my current OS:
+   - Windows (PowerShell): powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
+   - macOS / Linux: bash ./scripts/install-agent.sh
+3. Verify that the script downloads the latest stable archive, passes SHA-256 verification, and passes both `--version` and `--self-check`.
+4. If the AI client I am currently using (such as Antigravity, Claude Code, Cursor, Windsurf, or Codex) was not auto-configured by the script, merge the `craft-planner-agent` MCP entry (`args: ["--mcp"]`) into its MCP config (backing up the existing config first) and copy the extracted `SKILL.md` into its Skills directory.
+5. When done, report the installed binary path, version, configured clients, and whether I need to restart or reload the client to activate it.
+```
+
+### Option 2: Run the Installer Manually in Your Terminal
+
+#### Windows (PowerShell)
 ```powershell
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
 powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
 ```
 
-### macOS / Linux
+#### macOS / Linux
 ```bash
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
@@ -102,4 +120,6 @@ Merge the following snippet into your client's MCP configuration file, and copy 
 
 ---
 
-<div align="right">Made by iAhri · Bilibili: iAhri進軍</div>
+## 4. License
+
+This project is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).
