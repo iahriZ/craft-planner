@@ -1,34 +1,64 @@
 # PoE2 Craft Planner (`craft-planner` & `craft-planner-agent`)
 
+[![iAhri制作 · B站](https://img.shields.io/static/v1?label=iAhri%E5%88%B6%E4%BD%9C%20%C2%B7%20B%E7%AB%99&message=iAhri%E9%80%B2%E8%BB%8D&color=00AEEC&logo=bilibili&logoColor=white)](https://space.bilibili.com/777537)
+[![Releases](https://img.shields.io/github/v/release/iahriZ/craft-planner?label=%E5%8F%91%E5%B8%83%E9%A1%B5&color=24292F&logo=github)](https://github.com/iahriZ/craft-planner/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+
+**简体中文** | [English](README.en.md)
+
 Path of Exile 2（PoE2 `0.5.5h`）最优化做装方案规划工具套件，提供两套同内核成品：
 
-1. **`craft-planner`（Windows Standalone 桌面版）**：单文件独立 `.exe`，纯原生 Direct3D 11 渲染、零外部依赖，双击即用。
-2. **`craft-planner-agent`（跨平台 AI MCP + 本地 Web/HTML 状态舱）**：纯静态单二进制（Windows / macOS / Linux），一键接入 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf / Codex，支持发装备截图或 `Ctrl+C` 文本精确建档、实时 `poe.ninja` 拉价（含 Verisium 合金精华实价同步）、MDP 期望成本求解与可点击「装备状态舱」分支跳转。
+1. **`poe2-craft-planner`（Windows Standalone 桌面版）**：单文件独立 `.exe`，纯原生 Direct3D 11 渲染、零外部依赖，双击即用，内置自动更新。
+2. **`craft-planner-agent`（跨平台 AI MCP + 本地 Web/HTML 状态舱）**：纯静态单二进制（Windows / macOS / Linux），一键接入 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf / Codex，支持发装备截图或 `Ctrl+C` 文本精确建档、实时 `poe.ninja` 拉价（含 Verisium 合金精华实价同步）、MDP 期望成本求解、可点击「装备状态舱」分支跳转，以及后台自动更新。
 
 > 本工具仅做离线/本地概率与期望成本规划，不执行任何游戏内自动操作、内存读取或自动交易。
 
 ---
 
-## 一、`craft-planner`（Windows Standalone 桌面版）
+## 一、`poe2-craft-planner`（Windows Standalone 桌面版）
 
-1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `craft-planner-v39-windows-amd64.exe`。
+1. 前往 [Releases](https://github.com/iahriZ/craft-planner/releases/latest) 下载 `poe2-craft-planner-<版本>-windows-amd64.exe`（例如 `poe2-craft-planner-0.39.0-windows-amd64.exe`）。
 2. （可选）对照同版本的 `SHA256SUMS.txt` 校验文件完整性。
-3. 复制到任意目录直接双击运行即可（内置全部 55 类底材、3,005 条词缀档案与价格快照，配置文件自动保存于 `%APPDATA%\poe2-craft-planner\`）。
+3. 复制到任意可写目录直接双击运行即可（内置全部 55 类底材、3,005 条词缀档案与价格快照，配置文件自动保存于 `%APPDATA%\poe2-craft-planner\`）。
+
+### 桌面版自动更新
+
+- 内置自动更新，可在右上角「设置 -> 更新」中控制自动检查与自动下载安装，也可手动检查更新或点击一键重启生效（有新版本就绪时，设置按钮会显示提示点）。
+- 更新前会自动核对 `SHA256SUMS.txt` 并执行新版本 `--version` / `--self-check` 自检，校验通过后才会替换程序，当前会话不受打断。
+- 支持命令行参数：`--version`、`--check-update`、`--update`、`--no-auto-update`；设置环境变量 `CRAFT_PLANNER_NO_AUTO_UPDATE=1` 也可关闭后台自动检查。
+- **老版本升级提示**：`v39` 及更早版本不含自动更新，请先手动下载一次 `v0.39.0` 及以上版本替换，之后即可自动更新。
 
 ---
 
 ## 二、`craft-planner-agent`（AI MCP 一键自动部署）
 
-无需安装 Go 环境，一键完成：**下载预编译单二进制 → SHA-256 校验 → `--self-check` 自检 → 自动检测并写入已安装的 AI 客户端 MCP 配置与 `SKILL.md`**（支持 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf；改写前自动生成 `.bak` 备份，保留已有配置）：
+无需安装 Go 环境，一键完成：**自动获取最新正式版压缩包（Windows `.zip` / macOS & Linux `.tar.gz`）→ SHA-256 校验 → 解压单二进制与 `SKILL.md` → `--version` / `--self-check` 自检 → 自动检测并写入已安装的 AI 客户端 MCP 配置与 `SKILL.md`**（支持 Antigravity / Claude Desktop / Claude Code / Cursor / Windsurf；改写前自动生成 `.bak` 备份，保留已有配置）。
 
-### Windows (PowerShell)
+### 方式一：直接复制下面这段话发给你的 AI Agent（推荐）
+
+如果你正在使用 Antigravity、Claude Code、Cursor、Windsurf 或 Codex，不需要自己敲命令，直接把下面整段话复制发给它即可自动装好：
+
+```text
+请帮我安装并配置 PoE2 Craft Planner 的本地 MCP 工具 `craft-planner-agent`：
+1. 根据当前操作系统，把仓库 https://github.com/iahriZ/craft-planner.git 克隆到合适的本地目录（如 ~/craft-planner；若已存在则先拉取最新代码）。
+2. 进入仓库目录并运行对应的一键安装脚本：
+   - Windows (PowerShell): powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
+   - macOS / Linux: bash ./scripts/install-agent.sh
+3. 确认脚本下载最新正式版压缩包、通过 SHA-256 校验并成功跑通 `--version` 与 `--self-check`。
+4. 如果当前正在使用的 AI 客户端（如 Antigravity / Claude Code / Cursor / Windsurf / Codex）未被脚本自动识别，请帮我把 `craft-planner-agent`（args: ["--mcp"]）合并写入其 MCP 配置，并把解压出的 `SKILL.md` 复制到对应 Skills 目录（改写配置前先保留备份）。
+5. 完成后告诉我安装路径、版本号、已配置的客户端列表，以及是否需要重启/重载客户端使其生效。
+```
+
+### 方式二：手动在终端执行安装脚本
+
+#### Windows (PowerShell)
 ```powershell
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
 powershell -ExecutionPolicy Bypass -File .\scripts\install-agent.ps1
 ```
 
-### macOS / Linux
+#### macOS / Linux
 ```bash
 git clone https://github.com/iahriZ/craft-planner.git
 cd craft-planner
@@ -37,12 +67,20 @@ bash ./scripts/install-agent.sh
 
 执行完成后，**重启/重载你的 AI 客户端（或新开对话）**即可在发装备截图或提问做装流程时默认自动调用 `craft-planner-agent`。
 
-> 如需跳过自动写入、仅下载并打印手动配置，可附带 `-NoAutoConfig`（PowerShell）或 `--no-auto-config`（macOS/Linux）。
+> 常用选项：
+> - 指定版本安装：`-Version v0.39.0`（PowerShell）或 `bash ./scripts/install-agent.sh v0.39.0`（macOS/Linux）。
+> - 跳过自动写入、仅下载并打印手动配置：`-NoAutoConfig`（PowerShell）或 `--no-auto-config`（macOS/Linux）。
+
+### Agent 自动更新
+
+- 在 `--mcp` 模式下默认每 24 小时后台检查一次稳定版更新，自动完成 `SHA256SUMS.txt` 校验、`--self-check` 验证、无感替换二进制并同步已安装的 `SKILL.md`，下次重启 AI 客户端即可生效。
+- 可随时手动执行 `craft-planner-agent --check-update` 检查更新或 `craft-planner-agent --update` 立即更新；如需关闭后台自动更新，可在 MCP `args` 中加入 `--no-auto-update` 或设置环境变量 `CRAFT_PLANNER_NO_AUTO_UPDATE=1`。
+- **老版本升级提示**：`v39` 及更早版本不含自动更新，请重新运行一次上方安装脚本升级到 `v0.39.0` 及以上版本，之后即可自动更新。
 
 <details>
 <summary>手动配置参考（仅在未自动检测到客户端时使用）</summary>
 
-将以下片段合并到客户端的 MCP 配置文件，并将 [skills/craft-planner-agent/SKILL.md](skills/craft-planner-agent/SKILL.md) 放入客户端的 Skills 目录：
+将以下片段合并到客户端的 MCP 配置文件，并将压缩包内（或 [skills/craft-planner-agent/SKILL.md](skills/craft-planner-agent/SKILL.md)）的 `SKILL.md` 放入客户端的 Skills 目录：
 
 ```json
 {
@@ -61,7 +99,7 @@ bash ./scripts/install-agent.sh
 
 | 工具名 | 作用 |
 | --- | --- |
-| `get_database_info` | 查看内置 PoE2 数据库版本、55 类底材与当前价格状态 |
+| `get_database_info` | 查看内置 PoE2 数据库版本、55 类底材、当前价格状态，以及 `app_version` / `update_status`（含是否需要重启生效） |
 | `search_mods` | 按底材与中英文关键词检索真实 `mod_id` 与 T 级区间 |
 | `parse_item_text` | 确定性解析游戏内 `Ctrl+C` / `Ctrl+Alt+C` 装备文本 |
 | `resolve_visual_item` | 将 AI 看图草稿对齐本地数据库并输出歧义确认清单 |
@@ -82,4 +120,6 @@ bash ./scripts/install-agent.sh
 
 ---
 
-<div align="right">iAhri制作,b站:iAhri進軍</div>
+## 四、开源协议
+
+本项目采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。
