@@ -120,7 +120,45 @@ Merge the following snippet into your client's MCP configuration file. Copy `SKI
 
 ---
 
-## 3. Data Sources & Credits
+## 3. Reporting Issues
+
+[Report a desktop bug](https://github.com/iahriZ/craft-planner/issues/new?template=desktop-bug.yml) · [Report an Agent / MCP bug](https://github.com/iahriZ/craft-planner/issues/new?template=agent-mcp-bug.yml) · [Request a feature](https://github.com/iahriZ/craft-planner/issues/new?template=feature-request.yml)
+
+Include the steps to reproduce the problem, what happened, and what you expected. **Issues and attachments are public.** Review any prefilled text, item text, screenshots, and attachments. Remove names, account details, private paths, passwords, tokens, and other sensitive information before submitting. Use the [security policy](SECURITY.md) to report vulnerabilities privately.
+
+### Desktop
+
+In versions that support drafts, follow these steps.
+
+1. Select **Report an issue** above **Settings** in the left sidebar or choose **Settings → About → Report a bug** to start a draft. To include a recent event, choose **Settings → Data → Diagnostic logs → Report a bug**. You can also start from an item parsing error, a calculation result, or a crash notice on the next launch.
+2. Describe the problem, choose what to include, and select **Preview report**. The optional item summary is off by default. It uses recognized configuration values and excludes raw clipboard text.
+3. Select **Open on GitHub** to review and submit the issue yourself. GitHub receives the prefilled fields as soon as you open the link. Your browser may keep them in its history. For long links, follow the copy prompt and paste the remaining text into the form.
+
+If the form opens without prefilled text, try **Copy diagnostic info** under **Settings → Data → Diagnostic logs** and paste it into the form. You can also enter the app version and Windows version if known. If the app won't open, use the desktop form above and describe how you launched it and any error you saw. Diagnostics and logs are optional.
+
+To share logs, use **Export diagnostics** from the diagnostic settings if available. Open and check the ZIP before attaching it. Attach a sanitized copy or paste relevant lines from `desktop.log`.
+
+### Agent / MCP
+
+In supported versions, ask your MCP client to call `get_database_info` with `{"include_feedback": true}` to review the environment, latest incident, and a prefilled link. The Agent never opens the link, submits an issue, or uploads logs automatically.
+
+For a manual report, include the version number shown by `craft-planner-agent --version`, your OS, and your processor architecture. If the command fails, give the installed release tag or say the version is unknown. Include the MCP client or mode, tool name, and steps to reproduce with sensitive details removed.
+
+### Diagnostic Logs
+
+If logs are available, find them on your machine in the following locations.
+
+| OS | Default folder | Log files |
+| --- | --- | --- |
+| Windows | `%APPDATA%\poe2-craft-planner\logs\` | `desktop.log`, `agent-<pid>.log` |
+| macOS | `~/Library/Application Support/poe2-craft-planner/logs/` | `agent-<pid>.log` |
+| Linux | `~/.config/poe2-craft-planner/logs/` | `agent-<pid>.log` |
+
+On Linux, if you set `XDG_CONFIG_HOME`, look for `poe2-craft-planner/logs/` inside that directory.
+
+---
+
+## 4. Data Sources & Credits
 
 - Game affixes, base classes, and multilingual translations: curated from [PoE2DB](https://poe2db.tw/).
 - Live league currency, essence, omen, and rune rates: sourced from [poe.ninja (PoE2 Economy)](https://poe.ninja/poe2/economy).
@@ -128,6 +166,6 @@ Merge the following snippet into your client's MCP configuration file. Copy `SKI
 
 ---
 
-## 4. License
+## 5. License
 
 This project is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).
