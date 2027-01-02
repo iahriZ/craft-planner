@@ -1,0 +1,28 @@
+name: Feature request / 功能建议
+description: Suggest an improvement to the desktop app or Agent. / 为桌面版或 Agent 提出改进建议。
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to improve? / 你想改进什么？
+      description: |
+        Describe the crafting task or workflow and where you run into difficulty.
+        请说明你想完成的制作任务或操作流程，以及遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 你希望的效果
+      description: |
+        Describe how you would like the desktop app or Agent to work in that situation.
+        请说明你希望桌面版或 Agent 在这种情况下如何工作。
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or examples / 截图或示例
+      description: |
+        Attach examples if they help explain the request. Issues and attachments are public, so remove sensitive information before submitting.
+        如果截图或示例有助于说明，可以手动附上。Issue 和附件均公开，请在提交前移除敏感信息。

@@ -1,0 +1,51 @@
+name: Agent / MCP bug / Agent 或 MCP 问题
+description: Report an Agent, MCP, Web State Cabin, or update problem. / 反馈 Agent、MCP、状态舱或更新问题。
+title: "[Agent] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues and attachments are public. Remove personal information, passwords, and tokens before submitting. Report vulnerabilities privately using the [security policy](https://github.com/iahriZ/craft-planner/blob/main/SECURITY.md).
+
+        Issue 和附件均公开。请在提交前移除个人信息、密码和令牌。安全漏洞请按[安全政策](https://github.com/iahriZ/craft-planner/blob/main/SECURITY.md)私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: Agent version and OS / Agent 版本与系统
+      description: |
+        Enter the version number shown by `craft-planner-agent --version`, along with your OS and architecture. If the command fails, give the installed release tag or say the version is unknown.
+        请填写 `craft-planner-agent --version` 显示的版本号、操作系统和处理器架构。如果命令无法运行，请填写安装时使用的版本号，或注明版本未知。
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client or mode / MCP 客户端或运行方式
+      description: |
+        Include the client and its version, or how you ran the Agent, such as `--mcp` or `--serve`.
+        请填写客户端及其版本，或说明运行 Agent 的方式，例如 `--mcp` 或 `--serve`。
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: |
+        Describe what happened, what you expected, and any error. For MCP issues, include the tool name and relevant inputs with sensitive details removed.
+        请写明复现步骤、实际结果、预期结果和报错。MCP 问题请附工具名及移除敏感信息后的相关输入。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic information / 诊断信息
+      render: text
+      description: |
+        Review any prefilled text. Add relevant details if known, such as the game data version from `get_database_info`.
+        请检查预填内容。如有其他相关信息，也可补充，例如通过 `get_database_info` 查看游戏数据版本。
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / 日志或截图
+      description: |
+        Paste relevant lines from the affected process's `agent-<pid>.log` or attach reviewed and sanitized files or screenshots. See the [log locations](https://github.com/iahriZ/craft-planner/blob/main/README.en.md#diagnostic-logs).
+        可粘贴出问题的进程对应的 `agent-<pid>.log` 相关内容，或附上已检查且移除敏感信息的文件或截图。请参阅[诊断日志位置](https://github.com/iahriZ/craft-planner/blob/main/README.md#诊断日志)。

@@ -1,0 +1,43 @@
+name: Desktop bug / 桌面版问题
+description: Report a crash, interface issue, or incorrect crafting result. / 反馈崩溃、界面问题或制作结果错误。
+title: "[Desktop] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues and attachments are public. Remove personal information, passwords, and tokens before submitting. Report vulnerabilities privately using the [security policy](https://github.com/iahriZ/craft-planner/blob/main/SECURITY.md).
+
+        Issue 和附件均公开。请在提交前移除个人信息、密码和令牌。安全漏洞请按[安全政策](https://github.com/iahriZ/craft-planner/blob/main/SECURITY.md)私下报告。
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic information / 诊断信息
+      render: text
+      description: |
+        Review any prefilled text, or paste the information copied from Settings → Data → Diagnostic logs. If the app won't open, enter the app version and Windows version if known.
+        请检查预填内容，也可以粘贴从「设置 → 数据 → 诊断日志与反馈」复制的信息。如果应用无法启动，请填写你知道的应用版本和 Windows 版本。
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: |
+        Describe the steps, what happened, and what you expected. Include any error message. For a startup crash, describe how you launched the app.
+        请写明操作步骤、实际结果和预期结果，并附上报错。如果应用在启动时崩溃，请说明启动方式。
+    validations:
+      required: true
+  - type: textarea
+    id: item-text
+    attributes:
+      label: Item and target configuration / 装备及目标配置
+      render: text
+      description: |
+        Check the item summary if you included one. For parsing issues you can also paste the relevant in-game text from Ctrl+C or Ctrl+Alt+C after removing sensitive details.
+        如果选择了附带装备及目标配置，请核对预填的摘要。如需复现解析问题，可自行粘贴在游戏中用 Ctrl+C 或 Ctrl+Alt+C 复制并移除敏感信息后的装备文本。
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, diagnostics bundle, or screenshots / 日志、诊断包或截图
+      description: |
+        You can attach a reviewed and sanitized diagnostics ZIP or screenshots, or paste relevant lines from `%APPDATA%\poe2-craft-planner\logs\desktop.log` if it exists.
+        可手动附上已检查且移除敏感信息的诊断 ZIP 或截图，也可粘贴 `%APPDATA%\poe2-craft-planner\logs\desktop.log` 中的相关内容（如果该文件存在）。

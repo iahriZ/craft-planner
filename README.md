@@ -120,7 +120,45 @@ bash ./scripts/install-agent.sh
 
 ---
 
-## 三、数据来源与致谢
+## 三、问题反馈
+
+[反馈桌面版问题](https://github.com/iahriZ/craft-planner/issues/new?template=desktop-bug.yml) · [反馈 Agent / MCP 问题](https://github.com/iahriZ/craft-planner/issues/new?template=agent-mcp-bug.yml) · [提交功能建议](https://github.com/iahriZ/craft-planner/issues/new?template=feature-request.yml)
+
+请写明复现步骤、实际结果和预期结果。**Issue 和附件均公开**。提交前请检查预填内容、装备文本、截图和附件，移除姓名、账号、私人路径、密码、令牌等敏感信息。安全漏洞请按[安全政策](SECURITY.md)私下报告。
+
+### 桌面版
+
+支持生成草稿的版本可按以下步骤反馈。
+
+1. 点击左侧菜单中 **设置** 上方的 **问题反馈**，或通过 **设置 → 关于 → 反馈问题** 新建草稿。可在 **设置 → 数据 → 诊断日志与反馈 → 反馈问题** 选择最近的异常，也可以从解析错误、计算结果或崩溃后的启动提示进入。
+2. 填写问题描述，选择要附带的信息，点击 **预览报告**。装备及目标配置默认关闭，勾选后只附带识别出的配置。原始剪贴板文本不会自动加入报告。
+3. 点击 **在 GitHub 中打开**，确认内容后自行提交。打开链接时 GitHub 就会收到预填内容，浏览器也可能保留记录。链接过长时，请按按钮提示复制并粘贴未预填的内容。
+
+如果表单没有预填内容，可尝试在 **设置 → 数据 → 诊断日志与反馈** 点击 **复制诊断信息** 并手动粘贴。也可以填写你知道的应用版本和 Windows 版本。如果应用无法启动，直接打开上方的桌面版表单，说明启动方式和报错。诊断信息和日志均为选填。
+
+如果需要提供日志，可以在诊断设置中使用 **导出诊断包**。请先打开并检查 ZIP 的内容，只附上已移除敏感信息的诊断包，或从 `desktop.log` 中摘取相关日志。
+
+### Agent / MCP
+
+在支持反馈的版本中，可以请 MCP 客户端调用 `get_database_info` 并传入 `{"include_feedback": true}`，查看环境、最近的异常及预填链接。Agent 不会自动打开浏览器、提交 Issue 或上传日志。
+
+手动填写时，请提供 `craft-planner-agent --version` 显示的版本号、操作系统和处理器架构。如果命令无法运行，可填写安装时使用的版本号，或注明版本未知。请附上相关的 MCP 客户端或运行方式、工具名和经过脱敏的复现步骤。
+
+### 诊断日志
+
+默认日志目录和文件名如下。
+
+| 系统 | 默认目录 | 日志文件 |
+| --- | --- | --- |
+| Windows | `%APPDATA%\poe2-craft-planner\logs\` | `desktop.log`、`agent-<pid>.log` |
+| macOS | `~/Library/Application Support/poe2-craft-planner/logs/` | `agent-<pid>.log` |
+| Linux | `~/.config/poe2-craft-planner/logs/` | `agent-<pid>.log` |
+
+在 Linux 上，如果设置了 `XDG_CONFIG_HOME`，请到其下的 `poe2-craft-planner/logs/` 查找。
+
+---
+
+## 四、数据来源与致谢
 
 - 游戏词缀、底材与多语译名数据：整理自 [PoE2DB（流亡編年史）](https://poe2db.tw/)。
 - 赛季实时通货/精髓/预兆/符文汇率：获取自 [poe.ninja (PoE2 Economy)](https://poe.ninja/poe2/economy)。
@@ -128,6 +166,6 @@ bash ./scripts/install-agent.sh
 
 ---
 
-## 四、开源协议
+## 五、开源协议
 
 本项目采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 协议开源。
